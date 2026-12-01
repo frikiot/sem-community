@@ -777,7 +777,7 @@ def compute_load_intent(
 
     # The opt-in inverter policy replaces all discretionary paid sources.
     # A daily MINIMUM, forecast, deadline or cheap-hour plan cannot bypass
-    # its envelope or re-enable battery spending below Buffer. Hard stops,
+    # its envelope or re-enable battery spending at or below Auto-start. Hard stops,
     # user modes and equipment-owned runs above still take precedence.
     if bounded_source is not None:
         rated = _rated_claim(device)
@@ -1794,7 +1794,6 @@ class SurplusController:
         inverter_cap_w: Optional[float] = None,
         inverter_total_load_w: Optional[float] = None,
         inverter_auto_start_soc: float = 100.0,
-        inverter_buffer_soc: float = 100.0,
     ) -> SurplusAllocationData:
         """Run the surplus allocation algorithm.
 
@@ -1900,19 +1899,17 @@ class SurplusController:
             devices = self.get_devices_sorted()
             managed = sum(d.get_current_consumption() for d in devices
                           if self._inverter_managed(d) and d.is_active)
-            floor = finite_nonnegative(inverter_buffer_soc)
-            reserve = finite_nonnegative(battery_reserve_soc)
             self._inverter_cap_active, budget = inverter_load_budget(
                 was_active=self._inverter_cap_active, soc=battery_soc,
                 auto_start_soc=inverter_auto_start_soc,
-                buffer_soc=max(floor, reserve) if floor is not None and reserve is not None else None,
+                reserve_soc=battery_reserve_soc,
                 limit_w=inverter_cap_w, total_load_w=inverter_total_load_w,
                 managed_draw_w=managed,
                 margin_w=max(0.0, self.regulation_offset),
             )
             self._inverter_policy_source = (
                 "inverter_cap" if self._inverter_cap_active else "solar")
-            # Below Buffer, use only this cycle's real solar pool; never
+            # Outside inverter-cap mode, use only this cycle's real solar pool; never
             # smooth fictitious capacity into the subsequent solar mode.
             if not self._inverter_cap_active:
                 budget = min(budget, max(0.0, (finite_nonnegative(available_power_w) or 0.0)

@@ -30,11 +30,7 @@ rules:
   # ============================================================
   action-exceptions: done
   config-entry-unloading: done
-  docs-configuration-parameters:
-    status: done
-    comment: |
-      Fork forecast opt-outs are documented in FORK-NOTES.md and exposed on
-      the EV Charging & Solar options page, with independent false defaults.
+  docs-configuration-parameters: done
   docs-installation-parameters: done
   entity-unavailable: done
   integration-owner: done

@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 # [Unreleased]
 
+### Features and enhancements
+
+- Optionally run surplus-managed loads within the inverter AC limit once the battery reaches 100%. Return to measured solar at the configured Auto-start SoC.
+
 # [2.2.0] — 30.10.2026
 
 ## 📦 Stable Release

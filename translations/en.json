@@ -283,8 +283,6 @@
           "smart_night_charging": "Reduce night target based on tomorrow's forecast",
           "minimum_solar_power": "Minimum solar power to start EV charging (W)",
           "curtailment_probe_enabled": "Curtailment probe (harvest limited solar)",
-          "sem_disable_curtailment_chain": "Disable curtailment probe and sample skipping",
-          "sem_disable_adaptive_forecast": "Disable adaptive solar forecast",
           "export_limit_entity": "Export-limit entity (optional)"
         },
         "data_description": {
@@ -293,8 +291,6 @@
           "smart_night_charging": "When ON, SEM reduces the night charge target when tomorrow's solar forecast is sufficient.",
           "minimum_solar_power": "Minimum surplus solar power (W) required before SEM starts solar EV charging.",
           "curtailment_probe_enabled": "When your inverter caps grid export (e.g. at negative prices), production clamps to consumption and real solar stays invisible. Opt-in: SEM briefly starts the EV at minimum amps and keeps charging only if production rises to follow.",
-          "sem_disable_curtailment_chain": "Stop probe grants and curtailment day marking; keep the tracker updating. This is independent of adaptive forecasting, which can still learn from clamped production unless disabled separately. Reloads SEM.",
-          "sem_disable_adaptive_forecast": "Use raw solar forecasts with both factors fixed at 1.0. Forecast performance, PV health and trust become unavailable. Existing tracker and ledger history is kept without loading or updating it; turning this off restores that history. Recommended when measured PV is export-clamped. Reloads SEM.",
           "export_limit_entity": "Your inverter's export-limit entity (auto-detected for Huawei, GoodWe, SolaX, Victron and others when empty). Sharpens curtailment detection and prevents unnecessary probes."
         }
       },
@@ -405,7 +401,7 @@
           "battery_prefer_consecutive_window": "Prefer a consecutive charge window",
           "battery_charge_power_limit_entity": "Battery charge-power limit entity (for pacing)",
           "inverter_ac_limit_w": "Inverter AC output limit",
-          "inverter_cap_loads_enabled": "Use inverter capacity above Auto-start SoC"
+          "inverter_cap_loads_enabled": "Use inverter capacity when the battery is full"
         },
         "data_description": {
           "battery_charge_platform": "Which inverter SEM commands for scheduled grid charging. Choose Deye to reveal the Deye wiring step.",
@@ -413,7 +409,7 @@
           "battery_prefer_consecutive_window": "On keeps the cheap hours in one block (fewer start/stop cycles); off picks the individual cheapest hours even if scattered.",
           "battery_charge_power_limit_entity": "The inverter's max-charge-power number that charge pacing writes to (e.g. Huawei's 'Maximum charging power'). Leave empty to keep pacing advisory-only.",
           "inverter_ac_limit_w": "Your inverter's maximum AC output in watts. Used by charge pacing and, when enabled, the SoC-based load policy. 0 = not set.",
-          "inverter_cap_loads_enabled": "Run surplus-managed loads within the inverter AC limit after Auto-start SoC is reached, until Buffer SoC. Ignores solar and forecast availability in that band. At Buffer, only measured solar may run these loads. Replaces their battery/grid runtime top-ups and deadline forcing. Requires a positive inverter limit and Auto-start above Buffer. EV and unmanaged demand are reserved; their controls are unchanged. Off by default."
+          "inverter_cap_loads_enabled": "At 100% battery charge, surplus-managed loads may use the configured inverter AC limit. At or below Auto-start SoC they return to measured solar surplus until the battery reaches 100% again."
         }
       },
       "notifications": {

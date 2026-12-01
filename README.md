@@ -1,14 +1,13 @@
 ## frikiot fork: inverter-cap preview
 
-This fork is based on upstream SEM **2.2.0**. Preview **2.2.1b4** adds an
-opt-in policy that starts surplus-managed loads at Auto-start SoC using the
-configured inverter AC ceiling, regardless of measured solar surplus, and
-keeps that permission until Buffer SoC. At Buffer it returns to measured
-excess solar. Existing opt-in controls to disable curtailed forecast learning
-are included as a separate change.
+This fork is based on upstream SEM **2.2.0**. In preview **2.2.1b5**,
+a battery reading of **100%** lets surplus-managed loads use the configured inverter AC ceiling. When SoC falls
+to the configured **Auto-start SoC**, these loads return to measured excess
+solar until the battery next reaches 100%. The curtailment probe and adaptive
+forecast learning follow upstream SEM settings again.
 
 Install this fork through HACS using **frikiot/sem-community** as a custom
-repository (category **Integration**), show prereleases, and select **2.2.1b4**.
+repository (category **Integration**), show prereleases, and select **2.2.1b5**.
 The release must include `solar_energy_management.zip`. This uses the same
 integration domain and replaces the current SEM files; back up your Home
 Assistant configuration before switching and restart Home Assistant afterward.
@@ -24,8 +23,7 @@ way to switch repositories if you want to keep its configuration.
 The load policy is **off by default**. See the [setup and operating limits](docs/INVERTER_CAP_POLICY.md)
 before enabling it. The dashboard switch is in **Configuration → All settings
 → Battery intelligence** beside **Inverter AC output limit**; it was missing
-from preview 2.2.1b1. All 42 offline tests pass; live Home Assistant and hardware
-behavior have not been validated. This is a software allocation ceiling, not
+from preview 2.2.1b1. The fork includes offline controller tests. This is a software allocation ceiling, not
 an instantaneous overload protection device. Report fork-specific problems
 in this fork, rather than to upstream.
 

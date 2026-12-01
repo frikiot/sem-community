@@ -2006,7 +2006,9 @@
     "config_ext_ctrl_mode_yield": "Ano, SEM ustoupí",
     "config_ext_ctrl_mode_observe": "SEM řídí, upozorni mě",
     "config_ext_ctrl_entity": "Indikátor řízení",
-    "config_help_ext_ctrl": "Pro zařízení, které řídí i dodavatel nebo provozovatel sítě. Ano, SEM ustoupí: dokud je indikátor zapnutý, SEM do zařízení nic nezapisuje. SEM řídí, upozorni mě: SEM si ponechá řízení a zobrazí opravu, když vidí zápisy, které neprovedl. Indikátor je spínač, binární senzor nebo výběr, který ukazuje, že řízení má druhá strana."
+    "config_help_ext_ctrl": "Pro zařízení, které řídí i dodavatel nebo provozovatel sítě. Ano, SEM ustoupí: dokud je indikátor zapnutý, SEM do zařízení nic nezapisuje. SEM řídí, upozorni mě: SEM si ponechá řízení a zobrazí opravu, když vidí zápisy, které neprovedl. Indikátor je spínač, binární senzor nebo výběr, který ukazuje, že řízení má druhá strana.",
+    "config_inverter_cap_loads": "Využít výkon střídače při plně nabité baterii",
+    "config_help_inverter_cap_loads": "Při nabití baterie na 100 % mohou spotřebiče řízené podle přebytků využít nastavený limit střídavého výkonu střídače. Při poklesu na úroveň nabití pro automatický start nebo níže opět využívají naměřené solární přebytky až do dalšího plného nabití."
   },
   "da": {
     "% of limit": "% af grænse",
@@ -4015,7 +4017,9 @@
     "config_ext_ctrl_mode_yield": "Ja, SEM viger",
     "config_ext_ctrl_mode_observe": "SEM styrer, giv mig besked",
     "config_ext_ctrl_entity": "Styringsindikator",
-    "config_help_ext_ctrl": "Til en enhed, som en leverandør eller netoperatør også styrer. Ja, SEM viger: så længe indikatoren er tændt, skriver SEM intet til enheden. SEM styrer, giv mig besked: SEM beholder styringen og viser en reparation, når den ser skrivninger, den ikke selv har lavet. Indikatoren er en kontakt, binær sensor eller valgliste, der viser, at den anden part har styringen."
+    "config_help_ext_ctrl": "Til en enhed, som en leverandør eller netoperatør også styrer. Ja, SEM viger: så længe indikatoren er tændt, skriver SEM intet til enheden. SEM styrer, giv mig besked: SEM beholder styringen og viser en reparation, når den ser skrivninger, den ikke selv har lavet. Indikatoren er en kontakt, binær sensor eller valgliste, der viser, at den anden part har styringen.",
+    "config_inverter_cap_loads": "Brug inverterens kapacitet, når batteriet er fuldt",
+    "config_help_inverter_cap_loads": "Ved 100 % batteriopladning kan overskudsstyrede belastninger bruge inverterens indstillede AC-grænse. Ved eller under ladeniveauet for automatisk start bruger de igen målt soloverskud, indtil batteriet når 100 %."
   },
   "de": {
     "% of limit": "% des Limits",
@@ -6024,7 +6028,9 @@
     "config_ext_ctrl_mode_yield": "Ja, SEM hält sich zurück",
     "config_ext_ctrl_mode_observe": "SEM steuert, melde es mir",
     "config_ext_ctrl_entity": "Steuer-Anzeige",
-    "config_help_ext_ctrl": "Für ein Gerät, das auch ein Versorger oder Netzbetreiber steuert. Ja, SEM hält sich zurück: Solange die Anzeige an ist, schreibt SEM nichts an das Gerät. SEM steuert, melde es mir: SEM behält die Kontrolle und zeigt eine Reparatur, wenn es Schreibzugriffe sieht, die nicht von SEM stammen. Die Anzeige ist ein Schalter, Binärsensor oder eine Auswahl, die zeigt, dass der Dritte die Kontrolle hat."
+    "config_help_ext_ctrl": "Für ein Gerät, das auch ein Versorger oder Netzbetreiber steuert. Ja, SEM hält sich zurück: Solange die Anzeige an ist, schreibt SEM nichts an das Gerät. SEM steuert, melde es mir: SEM behält die Kontrolle und zeigt eine Reparatur, wenn es Schreibzugriffe sieht, die nicht von SEM stammen. Die Anzeige ist ein Schalter, Binärsensor oder eine Auswahl, die zeigt, dass der Dritte die Kontrolle hat.",
+    "config_inverter_cap_loads": "Wechselrichterleistung bei vollem Akku nutzen",
+    "config_help_inverter_cap_loads": "Bei 100 % Ladestand dürfen überschussgesteuerte Verbraucher die eingestellte AC-Leistungsgrenze des Wechselrichters nutzen. Sinkt der Ladestand auf die Autostart-Schwelle oder darunter, nutzen sie wieder den gemessenen Solarüberschuss, bis der Akku erneut 100 % erreicht."
   },
   "en": {
     "% of limit": "% of limit",
@@ -6626,7 +6632,7 @@
     "config_help_hw_temp_sensor": "Optional. When configured, SEM blocks heating once the temperature reaches the active target. Leave empty to trust the boiler's internal thermostat only.",
     "config_help_import_rate": "Per-kWh price you pay when importing on the high-tariff side.",
     "config_help_inverter_ac_limit": "Continuous inverter AC output limit in watts. Also sets the ceiling for inverter-cap loads when enabled below. Charge pacing uses it to capture clipped solar. 0 = not set.",
-    "config_help_inverter_cap_loads": "At Auto-start SoC, run surplus-managed loads using the inverter AC limit regardless of solar, until SoC reaches Buffer. Other house demand, EVs, export and regulation margin reserve capacity first. Set a positive AC limit and Auto-start above Buffer. Off by default; Apply reloads SEM.",
+    "config_help_inverter_cap_loads": "At 100% battery charge, surplus-managed loads may use the configured inverter AC limit. At or below Auto-start SoC they return to measured solar surplus until the battery reaches 100% again.",
     "config_help_label": "Explain settings",
     "config_help_lm_critical_protection": "When on, devices marked critical are never shed (e.g. dialysis, server rack).",
     "config_help_lm_emergency_peak": "Hard kW ceiling. SEM forces every sheddable device off at this level.",
@@ -6678,7 +6684,7 @@
     "config_hw_temp_sensor": "Temperature sensor",
     "config_import_rate": "Import rate",
     "config_inverter_ac_limit": "Inverter AC output limit",
-    "config_inverter_cap_loads": "Use inverter capacity above Auto-start SoC",
+    "config_inverter_cap_loads": "Use inverter capacity when the battery is full",
     "config_lm_critical_protection": "Critical-device protection",
     "config_lm_emergency_peak": "Emergency peak level",
     "config_lm_enabled": "Load management enabled",
@@ -10044,7 +10050,9 @@
     "config_ext_ctrl_mode_yield": "Sí, SEM cede",
     "config_ext_ctrl_mode_observe": "SEM controla, avísame",
     "config_ext_ctrl_entity": "Indicador de control",
-    "config_help_ext_ctrl": "Para un dispositivo que también controla una comercializadora o un operador de red. Sí, SEM cede: mientras el indicador esté activo, SEM no escribe nada en el dispositivo. SEM controla, avísame: SEM mantiene el control y muestra una reparación cuando ve escrituras que no son suyas. El indicador es un interruptor, sensor binario o selector que muestra que el tercero tiene el control."
+    "config_help_ext_ctrl": "Para un dispositivo que también controla una comercializadora o un operador de red. Sí, SEM cede: mientras el indicador esté activo, SEM no escribe nada en el dispositivo. SEM controla, avísame: SEM mantiene el control y muestra una reparación cuando ve escrituras que no son suyas. El indicador es un interruptor, sensor binario o selector que muestra que el tercero tiene el control.",
+    "config_inverter_cap_loads": "Usar la capacidad del inversor con la batería llena",
+    "config_help_inverter_cap_loads": "Al llegar la batería al 100 %, las cargas gestionadas por excedentes pueden usar el límite de potencia CA configurado para el inversor. Cuando la carga baja al nivel de arranque automático o por debajo de él, vuelven a usar el excedente solar medido hasta que la batería alcanza de nuevo el 100 %."
   },
   "fi": {
     "% of limit": "% rajasta",
@@ -12053,7 +12061,9 @@
     "config_ext_ctrl_mode_yield": "Kyllä, SEM väistyy",
     "config_ext_ctrl_mode_observe": "SEM ohjaa, ilmoita minulle",
     "config_ext_ctrl_entity": "Ohjauksen ilmaisin",
-    "config_help_ext_ctrl": "Laitteelle, jota myös sähköyhtiö tai verkkoyhtiö ohjaa. Kyllä, SEM väistyy: niin kauan kuin ilmaisin on päällä, SEM ei kirjoita laitteelle mitään. SEM ohjaa, ilmoita minulle: SEM pitää ohjauksen ja näyttää korjausilmoituksen, kun se näkee kirjoituksia, joita se ei tehnyt. Ilmaisin on kytkin, binäärianturi tai valinta, joka näyttää toisen osapuolen ohjaavan."
+    "config_help_ext_ctrl": "Laitteelle, jota myös sähköyhtiö tai verkkoyhtiö ohjaa. Kyllä, SEM väistyy: niin kauan kuin ilmaisin on päällä, SEM ei kirjoita laitteelle mitään. SEM ohjaa, ilmoita minulle: SEM pitää ohjauksen ja näyttää korjausilmoituksen, kun se näkee kirjoituksia, joita se ei tehnyt. Ilmaisin on kytkin, binäärianturi tai valinta, joka näyttää toisen osapuolen ohjaavan.",
+    "config_inverter_cap_loads": "Käytä invertterin kapasiteettia akun ollessa täynnä",
+    "config_help_inverter_cap_loads": "Kun akun varaustaso saavuttaa 100 %, ylijäämäohjatut kuormat voivat käyttää invertterin asetettua vaihtotehorajaa. Kun varaustaso laskee automaattikäynnistyksen rajalle tai sen alle, kuormat käyttävät jälleen mitattua aurinkosähkön ylijäämää, kunnes akku on taas täynnä."
   },
   "fr": {
     "% of limit": "% de la limite",
@@ -14062,7 +14072,9 @@
     "config_ext_ctrl_mode_yield": "Oui, SEM s'efface",
     "config_ext_ctrl_mode_observe": "SEM pilote, prévenez-moi",
     "config_ext_ctrl_entity": "Indicateur de pilotage",
-    "config_help_ext_ctrl": "Pour un appareil qu'un fournisseur ou un gestionnaire de réseau pilote aussi. Oui, SEM s'efface : tant que l'indicateur est actif, SEM n'écrit rien sur l'appareil. SEM pilote, prévenez-moi : SEM garde la main et affiche une réparation quand il voit des écritures qui ne viennent pas de lui. L'indicateur est un interrupteur, un capteur binaire ou une liste qui montre que le tiers a la main."
+    "config_help_ext_ctrl": "Pour un appareil qu'un fournisseur ou un gestionnaire de réseau pilote aussi. Oui, SEM s'efface : tant que l'indicateur est actif, SEM n'écrit rien sur l'appareil. SEM pilote, prévenez-moi : SEM garde la main et affiche une réparation quand il voit des écritures qui ne viennent pas de lui. L'indicateur est un interrupteur, un capteur binaire ou une liste qui montre que le tiers a la main.",
+    "config_inverter_cap_loads": "Utiliser la puissance de l’onduleur lorsque la batterie est pleine",
+    "config_help_inverter_cap_loads": "À 100 % de charge, les appareils pilotés par le surplus peuvent utiliser la puissance CA configurée pour l’onduleur. Lorsque la charge atteint le seuil de démarrage automatique en baissant ou passe en dessous, ils utilisent de nouveau le surplus solaire mesuré jusqu’à la prochaine charge complète."
   },
   "hu": {
     "% of limit": "% a határból",
@@ -16071,7 +16083,9 @@
     "config_ext_ctrl_mode_yield": "Igen, a SEM visszalép",
     "config_ext_ctrl_mode_observe": "A SEM irányít, szóljon",
     "config_ext_ctrl_entity": "Irányítás jelzője",
-    "config_help_ext_ctrl": "Olyan eszközhöz, amelyet szolgáltató vagy hálózatüzemeltető is irányít. Igen, a SEM visszalép: amíg a jelző be van kapcsolva, a SEM nem ír semmit az eszközre. A SEM irányít, szóljon: a SEM megtartja az irányítást, és javítást jelez, ha olyan írást lát, amelyet nem ő végzett. A jelző kapcsoló, bináris érzékelő vagy választó, amely mutatja, hogy a másik fél irányít."
+    "config_help_ext_ctrl": "Olyan eszközhöz, amelyet szolgáltató vagy hálózatüzemeltető is irányít. Igen, a SEM visszalép: amíg a jelző be van kapcsolva, a SEM nem ír semmit az eszközre. A SEM irányít, szóljon: a SEM megtartja az irányítást, és javítást jelez, ha olyan írást lát, amelyet nem ő végzett. A jelző kapcsoló, bináris érzékelő vagy választó, amely mutatja, hogy a másik fél irányít.",
+    "config_inverter_cap_loads": "Az inverter kapacitásának használata teljesen feltöltött akkumulátornál",
+    "config_help_inverter_cap_loads": "Ha az akkumulátor eléri a 100%-ot, a többlettermelés alapján vezérelt fogyasztók az inverter beállított váltakozó áramú teljesítményhatáráig működhetnek. Ha a töltöttség az automatikus indítási küszöbre vagy az alá esik, ismét a mért napenergia-többletet használják a következő teljes feltöltésig."
   },
   "it": {
     "% of limit": "% del limite",
@@ -18080,7 +18094,9 @@
     "config_ext_ctrl_mode_yield": "Sì, SEM cede",
     "config_ext_ctrl_mode_observe": "SEM gestisce, avvisami",
     "config_ext_ctrl_entity": "Indicatore di controllo",
-    "config_help_ext_ctrl": "Per un dispositivo che controlla anche un fornitore o un gestore di rete. Sì, SEM cede: finché l'indicatore è attivo, SEM non scrive nulla sul dispositivo. SEM gestisce, avvisami: SEM mantiene il controllo e mostra una riparazione quando vede scritture non sue. L'indicatore è un interruttore, un sensore binario o un selettore che mostra che il terzo ha il controllo."
+    "config_help_ext_ctrl": "Per un dispositivo che controlla anche un fornitore o un gestore di rete. Sì, SEM cede: finché l'indicatore è attivo, SEM non scrive nulla sul dispositivo. SEM gestisce, avvisami: SEM mantiene il controllo e mostra una riparazione quando vede scritture non sue. L'indicatore è un interruttore, un sensore binario o un selettore che mostra che il terzo ha il controllo.",
+    "config_inverter_cap_loads": "Usa la capacità dell’inverter quando la batteria è carica",
+    "config_help_inverter_cap_loads": "Al 100% di carica, i carichi gestiti in base al surplus possono utilizzare il limite di potenza CA impostato per l’inverter. Quando la carica scende alla soglia di avvio automatico o al di sotto, tornano a usare il surplus solare misurato fino alla successiva ricarica completa."
   },
   "nl": {
     "% of limit": "% van limiet",
@@ -20089,7 +20105,9 @@
     "config_ext_ctrl_mode_yield": "Ja, SEM houdt zich in",
     "config_ext_ctrl_mode_observe": "SEM stuurt, meld het mij",
     "config_ext_ctrl_entity": "Stuursignaal",
-    "config_help_ext_ctrl": "Voor een apparaat dat ook een leverancier of netbeheerder bestuurt. Ja, SEM houdt zich in: zolang het signaal aan is, schrijft SEM niets naar het apparaat. SEM stuurt, meld het mij: SEM houdt de controle en toont een Reparatie als het schrijfacties ziet die niet van SEM komen. Het signaal is een schakelaar, binaire sensor of keuzelijst die laat zien dat de andere partij de controle heeft."
+    "config_help_ext_ctrl": "Voor een apparaat dat ook een leverancier of netbeheerder bestuurt. Ja, SEM houdt zich in: zolang het signaal aan is, schrijft SEM niets naar het apparaat. SEM stuurt, meld het mij: SEM houdt de controle en toont een Reparatie als het schrijfacties ziet die niet van SEM komen. Het signaal is een schakelaar, binaire sensor of keuzelijst die laat zien dat de andere partij de controle heeft.",
+    "config_inverter_cap_loads": "Omvormercapaciteit gebruiken bij een volle accu",
+    "config_help_inverter_cap_loads": "Bij een acculading van 100% mogen verbruikers die op overschot worden gestuurd de ingestelde AC-vermogensgrens van de omvormer benutten. Daalt de acculading tot of onder de grens voor automatisch starten, dan gebruiken ze weer het gemeten zonneoverschot totdat de accu opnieuw 100% bereikt."
   },
   "no": {
     "% of limit": "% av grense",
@@ -22098,7 +22116,9 @@
     "config_ext_ctrl_mode_yield": "Ja, SEM viker",
     "config_ext_ctrl_mode_observe": "SEM styrer, si fra",
     "config_ext_ctrl_entity": "Styringsindikator",
-    "config_help_ext_ctrl": "For en enhet som en leverandør eller nettoperatør også styrer. Ja, SEM viker: så lenge indikatoren er på, skriver SEM ingenting til enheten. SEM styrer, si fra: SEM beholder styringen og viser en reparasjon når den ser skrivinger den ikke har gjort selv. Indikatoren er en bryter, binær sensor eller valgliste som viser at den andre parten har styringen."
+    "config_help_ext_ctrl": "For en enhet som en leverandør eller nettoperatør også styrer. Ja, SEM viker: så lenge indikatoren er på, skriver SEM ingenting til enheten. SEM styrer, si fra: SEM beholder styringen og viser en reparasjon når den ser skrivinger den ikke har gjort selv. Indikatoren er en bryter, binær sensor eller valgliste som viser at den andre parten har styringen.",
+    "config_inverter_cap_loads": "Bruk vekselretterens kapasitet når batteriet er fullt",
+    "config_help_inverter_cap_loads": "Ved 100 % batterilading kan overskuddsstyrte laster bruke den innstilte AC-effektgrensen for vekselretteren. Når ladenivået faller til eller under grensen for automatisk start, bruker de igjen målt soloverskudd frem til batteriet når 100 %."
   },
   "pl": {
     "% of limit": "% limitu",
@@ -24107,7 +24127,9 @@
     "config_ext_ctrl_mode_yield": "Tak, SEM ustępuje",
     "config_ext_ctrl_mode_observe": "SEM steruje, powiadom mnie",
     "config_ext_ctrl_entity": "Wskaźnik sterowania",
-    "config_help_ext_ctrl": "Dla urządzenia, które steruje też dostawca lub operator sieci. Tak, SEM ustępuje: dopóki wskaźnik jest włączony, SEM nic nie zapisuje do urządzenia. SEM steruje, powiadom mnie: SEM zachowuje kontrolę i pokazuje naprawę, gdy widzi zapisy, których nie wykonał. Wskaźnik to przełącznik, czujnik binarny lub lista wyboru pokazująca, że kontrolę ma druga strona."
+    "config_help_ext_ctrl": "Dla urządzenia, które steruje też dostawca lub operator sieci. Tak, SEM ustępuje: dopóki wskaźnik jest włączony, SEM nic nie zapisuje do urządzenia. SEM steruje, powiadom mnie: SEM zachowuje kontrolę i pokazuje naprawę, gdy widzi zapisy, których nie wykonał. Wskaźnik to przełącznik, czujnik binarny lub lista wyboru pokazująca, że kontrolę ma druga strona.",
+    "config_inverter_cap_loads": "Używaj mocy falownika przy pełnym akumulatorze",
+    "config_help_inverter_cap_loads": "Gdy akumulator osiągnie 100%, odbiorniki sterowane nadwyżką mogą korzystać z ustawionego limitu mocy AC falownika. Gdy naładowanie spadnie do progu automatycznego startu lub poniżej, odbiorniki ponownie korzystają ze zmierzonej nadwyżki energii słonecznej aż do kolejnego pełnego naładowania."
   },
   "pt": {
     "% of limit": "% do limite",
@@ -26116,7 +26138,9 @@
     "config_ext_ctrl_mode_yield": "Sim, o SEM cede",
     "config_ext_ctrl_mode_observe": "O SEM controla, avise-me",
     "config_ext_ctrl_entity": "Indicador de controlo",
-    "config_help_ext_ctrl": "Para um dispositivo que também é controlado por um fornecedor ou operador de rede. Sim, o SEM cede: enquanto o indicador estiver ativo, o SEM não escreve nada no dispositivo. O SEM controla, avise-me: o SEM mantém o controlo e mostra uma reparação quando vê escritas que não são suas. O indicador é um interruptor, sensor binário ou seletor que mostra que o terceiro tem o controlo."
+    "config_help_ext_ctrl": "Para um dispositivo que também é controlado por um fornecedor ou operador de rede. Sim, o SEM cede: enquanto o indicador estiver ativo, o SEM não escreve nada no dispositivo. O SEM controla, avise-me: o SEM mantém o controlo e mostra uma reparação quando vê escritas que não são suas. O indicador é um interruptor, sensor binário ou seletor que mostra que o terceiro tem o controlo.",
+    "config_inverter_cap_loads": "Usar a capacidade do inversor com a bateria cheia",
+    "config_help_inverter_cap_loads": "Quando a carga atinge 100%, os equipamentos controlados pelo excedente podem usar o limite de potência CA configurado para o inversor. Quando a carga desce até ao nível de arranque automático ou abaixo dele, voltam a usar o excedente solar medido até a bateria atingir novamente 100%."
   },
   "ro": {
     "% of limit": "% din limită",
@@ -28125,7 +28149,9 @@
     "config_ext_ctrl_mode_yield": "Da, SEM se retrage",
     "config_ext_ctrl_mode_observe": "SEM controlează, anunță-mă",
     "config_ext_ctrl_entity": "Indicator de control",
-    "config_help_ext_ctrl": "Pentru un dispozitiv pe care îl controlează și un furnizor sau un operator de rețea. Da, SEM se retrage: cât timp indicatorul este activ, SEM nu scrie nimic în dispozitiv. SEM controlează, anunță-mă: SEM păstrează controlul și arată o reparație când vede scrieri care nu sunt ale sale. Indicatorul este un comutator, un senzor binar sau o listă care arată că cealaltă parte are controlul."
+    "config_help_ext_ctrl": "Pentru un dispozitiv pe care îl controlează și un furnizor sau un operator de rețea. Da, SEM se retrage: cât timp indicatorul este activ, SEM nu scrie nimic în dispozitiv. SEM controlează, anunță-mă: SEM păstrează controlul și arată o reparație când vede scrieri care nu sunt ale sale. Indicatorul este un comutator, un senzor binar sau o listă care arată că cealaltă parte are controlul.",
+    "config_inverter_cap_loads": "Folosește capacitatea invertorului când bateria este plină",
+    "config_help_inverter_cap_loads": "La o încărcare de 100%, consumatorii controlați în funcție de surplus pot folosi limita de putere CA configurată pentru invertor. Când nivelul bateriei scade la pragul de pornire automată sau sub acesta, consumatorii revin la surplusul solar măsurat până la următoarea încărcare completă."
   },
   "sv": {
     "% of limit": "% av gräns",
@@ -30134,7 +30160,9 @@
     "config_ext_ctrl_mode_yield": "Ja, SEM viker",
     "config_ext_ctrl_mode_observe": "SEM styr, säg till",
     "config_ext_ctrl_entity": "Styrindikator",
-    "config_help_ext_ctrl": "För en enhet som en leverantör eller nätoperatör också styr. Ja, SEM viker: så länge indikatorn är på skriver SEM ingenting till enheten. SEM styr, säg till: SEM behåller styrningen och visar en reparation när den ser skrivningar den inte gjort själv. Indikatorn är en strömbrytare, binär sensor eller lista som visar att den andra parten styr."
+    "config_help_ext_ctrl": "För en enhet som en leverantör eller nätoperatör också styr. Ja, SEM viker: så länge indikatorn är på skriver SEM ingenting till enheten. SEM styr, säg till: SEM behåller styrningen och visar en reparation när den ser skrivningar den inte gjort själv. Indikatorn är en strömbrytare, binär sensor eller lista som visar att den andra parten styr.",
+    "config_inverter_cap_loads": "Använd växelriktarens kapacitet när batteriet är fullt",
+    "config_help_inverter_cap_loads": "Vid 100 % laddning får överskottsstyrda laster använda växelriktarens inställda gräns för växelströmseffekt. När laddningen sjunker till eller under nivån för automatisk start använder lasterna åter det uppmätta solöverskottet tills batteriet når 100 % igen."
   },
   "zh": {
     "% of limit": "% 达限制",
@@ -32143,6 +32171,8 @@
     "config_ext_ctrl_mode_yield": "是，SEM 让出控制",
     "config_ext_ctrl_mode_observe": "SEM 控制，并通知我",
     "config_ext_ctrl_entity": "控制指示",
-    "config_help_ext_ctrl": "适用于供电商或电网运营商也在控制的设备。是，SEM 让出控制：指示开启期间，SEM 不向设备写入任何内容。SEM 控制，并通知我：SEM 保持控制，并在发现不是自己做出的写入时显示修复提示。指示可以是开关、二元传感器或选择项，用来表明对方正在控制。"
+    "config_help_ext_ctrl": "适用于供电商或电网运营商也在控制的设备。是，SEM 让出控制：指示开启期间，SEM 不向设备写入任何内容。SEM 控制，并通知我：SEM 保持控制，并在发现不是自己做出的写入时显示修复提示。指示可以是开关、二元传感器或选择项，用来表明对方正在控制。",
+    "config_inverter_cap_loads": "电池充满时使用逆变器容量",
+    "config_help_inverter_cap_loads": "电池电量达到 100% 时，按光伏余电控制的负载可以使用设定的逆变器交流功率上限。当电量降至自动启动阈值或更低时，这些负载将恢复使用实测光伏余电，直到电池再次充满。"
   }
 }

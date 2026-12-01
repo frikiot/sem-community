@@ -53,7 +53,7 @@ def reported_running_power_w(device):
     return None
 
 
-def inverter_load_budget(*, was_active, soc, auto_start_soc, buffer_soc,
+def inverter_load_budget(*, was_active, soc, auto_start_soc, reserve_soc,
                          limit_w, total_load_w, managed_draw_w, margin_w=50.0):
     """Return (latched permission, total managed-load allowance).
 
@@ -62,14 +62,14 @@ def inverter_load_budget(*, was_active, soc, auto_start_soc, buffer_soc,
     leaves permission off; unavailable/invalid inputs revoke it immediately.
     """
     values = [finite_nonnegative(v) for v in (
-        soc, auto_start_soc, buffer_soc, limit_w, total_load_w,
+        soc, auto_start_soc, reserve_soc, limit_w, total_load_w,
         managed_draw_w, margin_w)]
     if any(v is None for v in values):
         return False, 0.0
-    soc, start, floor, limit, total, managed, margin = values
-    if not (floor < start <= 100 and soc <= 100 and limit > 0) or managed > total:
+    soc, cutoff, reserve, limit, total, managed, margin = values
+    if not (max(cutoff, reserve, soc) <= 100 and limit > 0) or managed > total:
         return False, 0.0
-    active = soc > floor and (bool(was_active) or soc >= start)
+    active = soc > max(cutoff, reserve) and (was_active or soc == 100)
     other = total - managed
     return active, max(0.0, limit - other - margin)
 

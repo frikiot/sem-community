@@ -151,17 +151,20 @@ class Device:
 
 class BudgetTests(unittest.TestCase):
     def budget(self, **overrides):
-        args = dict(was_active=False, soc=95, auto_start_soc=95, buffer_soc=90,
+        args = dict(was_active=False, soc=100, auto_start_soc=95, reserve_soc=30,
                     limit_w=12000, total_load_w=2000, managed_draw_w=0, margin_w=50)
         args.update(overrides)
         return cap.inverter_load_budget(**args)
 
     def test_latch_boundaries_and_restart(self):
         self.assertTrue(self.budget()[0])
-        self.assertTrue(self.budget(was_active=True, soc=92)[0])
-        self.assertFalse(self.budget(soc=92)[0])
-        self.assertFalse(self.budget(was_active=True, soc=90)[0])
-        self.assertFalse(self.budget(was_active=True, soc=89)[0])
+        self.assertFalse(self.budget(soc=99.9)[0])
+        self.assertTrue(self.budget(was_active=True, soc=95.1)[0])
+        self.assertFalse(self.budget(was_active=True, soc=95)[0])
+        self.assertFalse(self.budget(was_active=True, soc=94)[0])
+        self.assertTrue(self.budget(was_active=True, soc=85.1, auto_start_soc=85)[0])
+        self.assertFalse(self.budget(was_active=True, soc=85, auto_start_soc=85)[0])
+        self.assertFalse(self.budget(was_active=True, soc=98, reserve_soc=98)[0])
 
     def test_one_envelope_not_one_per_load(self):
         self.assertEqual(self.budget()[1], 9950)
@@ -169,11 +172,11 @@ class BudgetTests(unittest.TestCase):
         self.assertEqual(self.budget(total_load_w=14000)[1], 0)
 
     def test_bad_inputs_fail_closed(self):
-        for key in ("soc", "auto_start_soc", "buffer_soc", "limit_w", "total_load_w", "managed_draw_w"):
+        for key in ("soc", "auto_start_soc", "reserve_soc", "limit_w", "total_load_w", "managed_draw_w"):
             for bad in (None, "unavailable", float("nan"), float("inf"), -1):
                 with self.subTest(key=key, bad=bad):
                     self.assertEqual(self.budget(**{key: bad}), (False, 0))
-        for change in ({"limit_w": 0}, {"buffer_soc": 95}, {"auto_start_soc": 101},
+        for change in ({"limit_w": 0}, {"reserve_soc": 101}, {"auto_start_soc": 101},
                        {"soc": 101}, {"managed_draw_w": 3000}):
             self.assertEqual(self.budget(**change), (False, 0))
 
@@ -208,7 +211,7 @@ class ControllerTests(unittest.IsolatedAsyncioTestCase):
                     battery_buffer_soc=90, battery_reserve_soc=30,
                     battery_assist_budget_w=8000, inverter_cap_w=12000,
                     inverter_total_load_w=2000 + managed,
-                    inverter_auto_start_soc=95, inverter_buffer_soc=90,
+                    inverter_auto_start_soc=95,
                     is_night=True)
         args.update(overrides)
         return await c.update(**args)
@@ -221,20 +224,28 @@ class ControllerTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result.total_surplus_w, 0)  # no forged solar reading
         self.assertEqual(result.unallocated_w, 0)   # no false surplus event
         self.assertEqual(result.distributable_surplus_w, 9950)
-        await self.tick(c, battery_soc=92)
+        await self.tick(c, battery_soc=97)
         self.assertTrue(a.is_active and b.is_active)
 
-    async def test_buffer_reverts_to_solar_without_smoothing_or_topups(self):
+    async def test_auto_start_reverts_to_solar_without_smoothing_or_topups(self):
         a, b = Device("pump", 3000), Device("heater", 6000, 2)
         c = self.controller(a, b)
         await self.tick(c)
-        await self.tick(c, battery_soc=90, available_power_w=3500)
+        await self.tick(c, battery_soc=95, available_power_w=3500)
         self.assertTrue(a.is_active)
         self.assertFalse(b.is_active)
-        await self.tick(c, battery_soc=93, available_power_w=0)
+        await self.tick(c, battery_soc=99, available_power_w=0)
         self.assertFalse(a.is_active or b.is_active)
-        await self.tick(c, battery_soc=95)
+        await self.tick(c, battery_soc=100)
         self.assertTrue(a.is_active and b.is_active)
+
+    async def test_auto_start_at_full_uses_measured_solar(self):
+        d = Device("load", 3000)
+        c = self.controller(d)
+        await self.tick(c, inverter_auto_start_soc=100)
+        self.assertFalse(d.is_active)
+        await self.tick(c, inverter_auto_start_soc=100, available_power_w=3500)
+        self.assertTrue(d.is_active)
 
     async def test_house_spike_sheds_low_priority_first(self):
         a, b = Device("first", 3000), Device("second", 6000, 2)
@@ -318,13 +329,13 @@ class ControllerTests(unittest.IsolatedAsyncioTestCase):
         await self.tick(c, inverter_cap_w=5000, inverter_total_load_w=2000)
         self.assertTrue(first.is_active and second.is_active)
 
-    async def test_measured_idle_does_not_keep_loads_powered_below_buffer(self):
+    async def test_measured_idle_does_not_keep_loads_powered_at_auto_start(self):
         d = Device("idle_thermostat", 3000, active=True)
         self.meter(d, 0)
         c = self.controller(d)
         await self.tick(c, battery_soc=100)
         self.assertTrue(d.is_active)
-        await self.tick(c, battery_soc=90, available_power_w=0)
+        await self.tick(c, battery_soc=95, available_power_w=0)
         self.assertFalse(d.is_active)
 
     def test_unreadable_meter_or_missing_timestamp_keeps_rated_reservation(self):
@@ -434,16 +445,16 @@ class ControllerTests(unittest.IsolatedAsyncioTestCase):
     async def test_no_start_on_restart_in_the_soc_band(self):
         d = Device("load", 3000)
         c = self.controller(d)
-        await self.tick(c, battery_soc=92)
+        await self.tick(c, battery_soc=97)
         self.assertFalse(d.is_active)
 
-    async def test_higher_dynamic_floor_does_not_change_explicit_buffer(self):
+    async def test_dynamic_buffer_does_not_change_inverter_cutoff(self):
         d = Device("load", 3000)
         c = self.controller(d)
         await self.tick(c, battery_buffer_soc=99)
-        await self.tick(c, battery_soc=92, battery_buffer_soc=99)
+        await self.tick(c, battery_soc=97, battery_buffer_soc=99)
         self.assertTrue(d.is_active)
-        await self.tick(c, battery_soc=90, battery_buffer_soc=99)
+        await self.tick(c, battery_soc=95, battery_buffer_soc=99)
         self.assertFalse(d.is_active)
 
     async def test_unmanaged_and_equipment_owned_draw_is_not_recredited(self):
@@ -462,21 +473,26 @@ class ControllerTests(unittest.IsolatedAsyncioTestCase):
         await self.tick(c, inverter_total_load_w=10000)
         self.assertFalse(d.is_active)
 
-    async def test_buffer_stop_clears_old_paid_markers(self):
+    async def test_auto_start_stop_clears_old_paid_markers(self):
         d = Device("load", 3000, active=True, _offpeak_forced=True,
                    _batt_overnight_forced=True, daily_targets_met=False)
         c = self.controller(d)
-        await self.tick(c, battery_soc=90)
+        await self.tick(c, battery_soc=95)
         self.assertFalse(d.is_active)
         self.assertFalse(d._offpeak_forced or d._batt_overnight_forced)
 
 
 class WiringTests(unittest.TestCase):
-    def test_option_and_english_labels(self):
-        for path in ("strings.json", "translations/en.json"):
-            text = (ROOT / path).read_text(encoding="utf-8")
-            json.loads(text)
-            self.assertIn('"inverter_cap_loads_enabled"', text)
+    def test_option_and_translations(self):
+        dashboard = json.loads((ROOT / "dashboard/translations.json").read_bytes())
+        for path in [ROOT / "strings.json", *sorted((ROOT / "translations").glob("*.json"))]:
+            language = {"strings": "en", "zh-Hans": "zh"}.get(path.stem, path.stem)
+            step = json.loads(path.read_bytes())["options"]["step"]["battery_scheduler"]
+            with self.subTest(language=language):
+                self.assertEqual(step["data"]["inverter_cap_loads_enabled"],
+                                 dashboard[language]["config_inverter_cap_loads"])
+                self.assertEqual(step["data_description"]["inverter_cap_loads_enabled"],
+                                 dashboard[language]["config_help_inverter_cap_loads"])
         flow = (ROOT / "config_flow.py").read_text(encoding="utf-8")
         self.assertIn('default=_c("inverter_cap_loads_enabled", False)', flow)
 
