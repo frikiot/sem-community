@@ -881,6 +881,7 @@ export function groups(states, t, ctx = {}) {
             ['next_more_shed_signal', optEntity(o, 'shed_signal_entity')],
             ['next_more_operator_limit', relay ? optNum(o, 'shed_signal_limit', { min: 1, max: 80, step: 0.1, unit: 'kW', default: 4.2 }) : null],
             ['next_more_ac_limit', acSet ? null : ac],
+            ['config_inverter_cap_loads', optSwitch(o, 'inverter_cap_loads_enabled', false)],
             ['next_more_export_guard', switchSlot(states, 'switch.sem_export_guard_enabled')],
             ['next_more_engage', numSlot(states, 'number.sem_export_guard_engage_s')],
             ['next_more_release', numSlot(states, 'number.sem_export_guard_release_s')],

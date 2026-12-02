@@ -394,14 +394,16 @@
           "battery_replan_interval_min": "重新规划间隔 (min)",
           "battery_prefer_consecutive_window": "优先选择连续的充电时段",
           "battery_charge_power_limit_entity": "蓄电池充电功率限制实体（用于配速）",
-          "inverter_ac_limit_w": "逆变器 AC 输出限制"
+          "inverter_ac_limit_w": "逆变器 AC 输出限制",
+          "inverter_cap_loads_enabled": "电池充满时使用逆变器容量"
         },
         "data_description": {
           "battery_charge_platform": "SEM 用于计划电网充电的逆变器。选择 Deye 可显示 Deye 接线步骤。",
           "battery_replan_interval_min": "根据最新预测和电价重新计算充电计划的频率。",
           "battery_prefer_consecutive_window": "开启：将便宜时段集中为一整块（减少启停次数）；关闭：即使分散也选择单独最便宜的小时。",
           "battery_charge_power_limit_entity": "逆变器的最大充电功率数值实体，充电配速会写入该实体（例如华为的 'Maximum charging power'）。留空则配速仅作为参考、不实际写入。",
-          "inverter_ac_limit_w": "您逆变器的最大 AC 输出功率（瓦）。当太阳能发电会超过此值时，充电配速会打开上限，从而捕获被削波的太阳能。0 = 未设置。"
+          "inverter_ac_limit_w": "您逆变器的最大 AC 输出功率（瓦）。当太阳能发电会超过此值时，充电配速会打开上限，从而捕获被削波的太阳能。0 = 未设置。",
+          "inverter_cap_loads_enabled": "电池电量达到 100% 时，按光伏余电控制的负载可以使用设定的逆变器交流功率上限。当电量降至自动启动阈值或更低时，这些负载将恢复使用实测光伏余电，直到电池再次充满。"
         }
       },
       "notifications": {

@@ -23,8 +23,9 @@ from homeassistant.core import HomeAssistant
 from homeassistant.util import dt as dt_util
 
 from ..features.device_axes import device_mode_permits
-from ..devices.base import ControllableDevice, DeviceState, DeviceControlMode
+from ..devices.base import ControllableDevice, DeviceState, DeviceControlMode, DeviceType
 from ..devices.tank_goal import RECOMPUTE
+from .inverter_load_cap import finite_nonnegative, inverter_load_budget, reported_running_power_w
 from . import reason_codes as RC  # (#1174)
 from .plan_verdict import NO_OPINION, PlanVerdict
 
@@ -1083,7 +1084,7 @@ def _num(value, default: float = 0.0) -> float:
     return float(default)
 
 
-def _start_refused(device, now: Optional[datetime] = None) -> bool:
+def _start_refusal(device, now: Optional[datetime] = None, *, include_delay=True) -> Optional[str]:
     """(#1335) Would ``can_activate`` refuse a start right now? Its
     read-only twin — ``can_activate`` starts the activation-delay clock, and
     the walk only asks. A load that cannot start this cycle takes nothing
@@ -1092,29 +1093,29 @@ def _start_refused(device, now: Optional[datetime] = None) -> bool:
     now = now or datetime.now()
     try:
         if _phase_held(device):
-            return True
+            return RC.LOAD_PHASE_GUARD
         if getattr(device, "daily_max_runtime_reached", False) is True:
-            return True
+            return RC.LOAD_DAILY_MAX
         deps = getattr(device, "_check_dependencies", None)
         if callable(deps) and deps() is False:
-            return True
+            return RC.LOAD_DEPENDENCY
         until = getattr(device, "_external_off_until", None)
         if isinstance(until, datetime) and now < until:
-            return True
+            return RC.LOAD_OVERRIDE_STOP
         min_off = getattr(device, "min_off_seconds", 0)
         last_off = getattr(device, "_last_deactivated", None)
         if (isinstance(min_off, (int, float)) and min_off > 0
                 and isinstance(last_off, datetime)
                 and (now - last_off).total_seconds() < min_off):
-            return True
+            return RC.LOAD_PLAN_WAIT
         delay = getattr(device, "activation_delay_seconds", 0)
-        if isinstance(delay, (int, float)) and delay > 0:
+        if include_delay and isinstance(delay, (int, float)) and delay > 0:
             since = getattr(device, "_surplus_since", None)
             if not isinstance(since, datetime) or (now - since).total_seconds() < delay:
-                return True
+                return RC.LOAD_PLAN_WAIT
     except Exception:  # noqa: BLE001 — unknown is not refused
-        return False
-    return False
+        return None
+    return None
 
 
 def sem_started(device) -> bool:
@@ -1336,6 +1337,26 @@ def _heater_claim(device: "ControllableDevice", active: bool, held: float) -> fl
     return rated
 
 
+def _capacity_claim(device, source: str) -> float:
+    """Reserve a full command until a running relay's meter confirms its draw."""
+    command = max(_rated_claim(device), _num(device.min_power_threshold))
+    if device.is_active and source == "inverter_cap" and device.device_type in (
+        DeviceType.SWITCH, DeviceType.CLIMATE
+    ):
+        measured = reported_running_power_w(device)
+        if measured is not None:
+            return measured
+    claim = max(command, _expected_draw(device, command, fallback=command))
+    if device.is_active:
+        claim = max(claim, _num(device.get_current_consumption()), _num(device.status.allocated_power_w))
+    return claim
+
+
+def _short_capacity(source, available, required):
+    return LoadIntent(False, 0.0, None, f"{source}: {max(0.0, available):.0f} W available, {required:.0f} W needed",
+                      RC.LOAD_CAPACITY_SHORT if source == "inverter_cap" else RC.LOAD_SURPLUS_SHORT)
+
+
 def _heater_full_w(device: "ControllableDevice") -> "Optional[float]":
     """(#1344) The full power a heater rung sends a load SEM drives by a
     setpoint: what its entity takes for its rating. None for a load that is
@@ -1373,6 +1394,7 @@ def compute_load_intent(
     shed_code: str = RC.LOAD_PEAK_SHED,
     price_is_expensive: bool = False,
     buying_w: float = 0.0,
+    bounded_source: Optional[str] = None,
 ) -> LoadIntent:
     """(desired-state, phase 1) Pure precedence walk → the load's desired state.
 
@@ -1607,7 +1629,7 @@ def compute_load_intent(
                               RC.LOAD_STEP_DOWN_PEAK, step_down=True)
         return LoadIntent(False, 0.0, None, "paused by you for now",
                           RC.LOAD_OVERRIDE_STOP)
-    if (override == "force" and override_may_force(device)
+    if (bounded_source is None and override == "force" and override_may_force(device)
             and (active or not peak_freeze)):
         return LoadIntent(True, _heater_claim(device, active, held), OVERRIDE_SOURCE,
                           "run now — set by you", RC.LOAD_OVERRIDE_RUN)
@@ -1616,7 +1638,7 @@ def compute_load_intent(
     #     regardless of surplus or peak posture (matches the old deadline pass,
     #     which was deliberately not peak-gated). ruflo B1. (#1048/#1335) A
     #     phase over its limit outranks it: a deadline beats the peak, not a fuse.
-    if (getattr(device, "is_deadline_approaching", False) is True and not active
+    if (bounded_source is None and getattr(device, "is_deadline_approaching", False) is True and not active
             and not _phase_held(device)):
         _rated = _num(getattr(device, "rated_power", 0.0))
         return LoadIntent(True, _rated, "solar", "deadline force", RC.LOAD_DEADLINE)
@@ -1725,6 +1747,24 @@ def compute_load_intent(
         return LoadIntent(True, _heater_claim(device, active, held), src,
                           "too cold — heats to its keep-at temperature",
                           RC.LOAD_COMFORT_FLOOR)
+
+    if bounded_source is not None:
+        # The cap replaces discretionary funding (including overnight top-ups).
+        # Equipment safety, manual pauses and temperature limits have already voted.
+        if _phase_held(device):
+            return LoadIntent(False, 0.0, None, "phase guard holds this load", RC.LOAD_PHASE_GUARD)
+        if not can_start:
+            return LoadIntent(False, 0.0, None, "peak blocks a new start", RC.LOAD_PEAK_SHED)
+        source = "solar" if sun_only else bounded_source
+        command = max(rated, threshold)
+        if command <= 0:
+            return LoadIntent(False, 0.0, None, "unknown load rating", RC.LOAD_NO_SOURCE)
+        claim = _capacity_claim(device, source)
+        if override == "force" and override_may_force(device):
+            return LoadIntent(True, claim, source, "run now within load capacity",
+                              RC.LOAD_OVERRIDE_RUN, command_w=command)
+        return LoadIntent(True, claim, source, f"{source}: {claim:.0f} W",
+                          RC.LOAD_ADJUST if active else RC.LOAD_START, command_w=command)
 
     if effective >= start_bar and can_start and not paid_marked:
         return LoadIntent(True, sun_claim, sun_src,
@@ -2508,6 +2548,7 @@ class SurplusController:
         self._intent_roster: Dict[str, Dict[str, Any]] = {}
         self._price_responsive_mode = False
         self._last_surplus = 0.0
+        self._bounded_source: Optional[str] = None  # Also holds the full-charge latch between cycles.
         # (arc Phase 4, #1435) the load pass's sun filter (median of 3, then
         # the average), and its twin for the chargers' reservation walk
         self._surplus_filter = PoolFilter()
@@ -2826,7 +2867,7 @@ class SurplusController:
 
     def _desired_intents(self, devices, *, remaining_surplus, reclaim_w,
                          battery_priority, price_level,
-                         peak_freeze, peak_shed, peak_shed_all):
+                         peak_freeze, peak_shed, peak_shed_all, measured_solar_w=0.0):
         """(desired-state, phase 3) The management-layer decision for the whole
         load set: the priority walk → one ``LoadIntent`` per device. Pure of
         actuation (``reconcile_load`` applies them); the shared cycle context
@@ -2877,6 +2918,7 @@ class SurplusController:
                                    else getattr(self, "_import_price", None))
             intent = compute_load_intent(
                 device, remaining_surplus_w=remaining, tier1_headroom_w=tier1,
+                bounded_source=self._bounded_source,
                 # (#812) the device's own tariff when it has one
                 price_is_cheap=_ans.is_cheap,
                 peak_freeze=peak_freeze,
@@ -2902,9 +2944,15 @@ class SurplusController:
                           if getattr(self, "_grid_import_known", True) else 0.0))
             intents[did] = intent
             _shadow_tank_goal(device, intent)
+            if self._bounded_source:
+                continue  # The AC policy allocates the completed roster below.
             spend[did] = debit = self._walk_debit(
                 device, intent, remaining=remaining, now=now)
             remaining -= debit
+
+        if self._bounded_source:
+            self._allocate_inverter_capacity(devices, intents, remaining_surplus, measured_solar_w)
+            return intents
 
         # (#1335, D2) The deficit stop — the whole-set rule the old passes
         # ran as their LIFO: once the walk is more than 100 W short, stop sun
@@ -3038,7 +3086,7 @@ class SurplusController:
         * a start that cannot happen this cycle: nothing.
         """
         active = bool(getattr(device, "is_active", False))
-        if intent.on and not active and _start_refused(device, now):
+        if intent.on and not active and _start_refusal(device, now):
             return 0.0
         left = max(0.0, float(remaining))
         if intent.on and intent.source in ("solar", "tier1_battery"):
@@ -3067,6 +3115,65 @@ class SurplusController:
             return held_w
         return 0.0
 
+    @staticmethod
+    def _capacity_managed(device):
+        return (device.is_enabled and device.control_mode == DeviceControlMode.SURPLUS
+                and getattr(device, "locked_by_operator", False) is not True
+                and getattr(device, "runs_without_surplus", False) is not True)
+
+    def _allocate_inverter_capacity(self, devices, intents, budget, solar_w):
+        """Reserve inflexible runs, then fit discretionary loads in priority order."""
+        occupied = {}
+        held = {}
+        free_now = budget
+        for device in devices:
+            did = device.device_id
+            intent = intents[did]
+            managed = self._capacity_managed(device)
+            if managed and device.is_active:
+                occupied[did] = _capacity_claim(device, self._bounded_source)
+                free_now -= occupied[did]
+                if not device.can_deactivate():
+                    held[did] = occupied[did]
+            # Existing equipment-owned demand is already in the house balance.
+            # Reserve an upcoming safety run before admitting discretionary starts.
+            if intent.on and intent.code in (
+                RC.LOAD_COMFORT_FLOOR, RC.LOAD_COMFORT_FLOOR_AWAY,
+                RC.LOAD_LEGIONELLA, RC.LOAD_LEGIONELLA_EARLY,
+            ) and (managed or not device.is_active):
+                held[did] = max(held.get(did, 0.0), intent.power_w)
+                free_now -= max(0.0, intent.power_w - occupied.get(did, 0.0))
+
+        remaining = budget - sum(held.values())
+        now = datetime.now()
+        for device in devices:
+            did = device.device_id
+            intent = intents[did]
+            if not intent.on or intent.code not in (RC.LOAD_START, RC.LOAD_ADJUST, RC.LOAD_OVERRIDE_RUN):
+                continue
+            refusal = None if device.is_active else _start_refusal(device, now, include_delay=False)
+            if refusal:
+                # A pause or missing dependency takes no watts. A sustained-power
+                # delay still receives an ON intent so the actuator can start its clock.
+                intents[did] = LoadIntent(False, 0.0, None, "waiting for start conditions", refusal)
+                continue
+            allowance = remaining
+            if intent.source == "solar":
+                allowance = min(remaining, solar_w - (budget - remaining))
+            allowance += held.get(did, 0.0)
+            margin = 0.0 if device.is_active else max(0.0, _num(device.start_reserve_w))
+            if intent.power_w + margin > allowance:
+                intents[did] = _short_capacity(intent.source, allowance, intent.power_w + margin)
+                continue
+            # Plan the replacement, but a stop can be refused or take a cycle.
+            # Only admit the additional watts once the old run has released them.
+            remaining -= max(0.0, intent.power_w - held.get(did, 0.0))
+            extra = max(0.0, intent.power_w - occupied.get(did, 0.0))
+            if extra > max(0.0, free_now):
+                intents[did] = _short_capacity(intent.source, free_now, extra)
+            else:
+                free_now -= extra
+
     def _grid_start_fits(self, device) -> bool:
         """(#864) Does a grid start at this load's threshold fit the live
         15-min billing slot? No ceiling configured = it fits."""
@@ -3094,7 +3201,8 @@ class SurplusController:
             devices, remaining_surplus=remaining_surplus, reclaim_w=reclaim_w,
             battery_priority=battery_priority, price_level=price_level,
             peak_freeze=peak_freeze, peak_shed=peak_shed,
-            peak_shed_all=peak_shed_all)
+            peak_shed_all=peak_shed_all,
+            measured_solar_w=max(0.0, available_power_w - self.regulation_offset))
         # (#1321) What each load is to do now and why, for the cards — the
         # same on a real install and in observer mode (the intent is the
         # decision; only the write differs).
@@ -3137,7 +3245,8 @@ class SurplusController:
             distributable_surplus_w=distributable,
             regulation_offset_w=self.regulation_offset,
             allocated_w=total_allocated,
-            unallocated_w=max(0.0, distributable - total_allocated),
+            unallocated_w=max(0.0, (min(distributable, available_power_w)
+                                    if self._bounded_source else distributable) - total_allocated),
             active_devices=active_count, total_devices=len(self._devices),
             allocations=allocations, last_update=dt_util.now())
         return self._allocation_data
@@ -3190,6 +3299,9 @@ class SurplusController:
         # (the default, and a dark solar sensor): the no-sun stop never
         # fires on it.
         solar_w: Optional[float] = None,
+        inverter_cap_w: Optional[float] = None,
+        inverter_total_w: Optional[float] = None,
+        inverter_auto_start_soc: float = 100.0,
     ) -> SurplusAllocationData:
         """Run the surplus allocation algorithm.
 
@@ -3341,12 +3453,28 @@ class SurplusController:
         # when the walk crosses the battery's slot it is handed back to the
         # battery, so loads ABOVE the battery reclaim it and loads BELOW see
         # only the export surplus.
+        if inverter_cap_w is None:
+            self._bounded_source = None
+        else:
+            managed = sum(d.get_current_consumption() for d in devices
+                          if self._capacity_managed(d) and d.is_active)
+            latched, budget = inverter_load_budget(
+                was_active=self._bounded_source == "inverter_cap", soc=battery_soc,
+                auto_start_soc=inverter_auto_start_soc, reserve_soc=battery_reserve_soc,
+                limit_w=inverter_cap_w, total_load_w=inverter_total_w, managed_draw_w=managed,
+                margin_w=self.regulation_offset)
+            self._bounded_source = "inverter_cap" if latched else "solar"
+            solar = (finite_nonnegative(available_power_w) or 0.0) - self.regulation_offset
+            distributable = budget if latched else min(budget, max(0.0, solar))
+            reclaim_w = 0.0
         remaining_surplus = distributable + max(0.0, reclaim_w)
         # (#620) Tier-1 running budget — the battery can only supply its assist
         # budget ONCE, not once per device. Decremented as each battery-assist
         # load draws from it, so N loads can't each claim the full budget.
         self._tier1_budget_left = max(
             self._batt_assist_budget_w, self._batt_assist_budget_above_w or 0.0)
+        if self._bounded_source:
+            self._tier1_budget_left = 0.0
         # (#885) Clear each device's recorded battery draw before the walk
         # re-measures it. This is what the per-charger reservation reads for
         # loads that are ALREADY RUNNING, so a stale value would keep

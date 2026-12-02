@@ -13,6 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 # [Unreleased]
 
+- **Export-limited homes** can run loads within inverter capacity at full charge, returning to measured solar at Auto-start SoC.
+
 # [2.4.0-beta.1] — 01.12.2026
 
 - 🚀 **The phase guard can lower a charger another app runs before it stops it** (#1420). Off by default; per charger, under More.

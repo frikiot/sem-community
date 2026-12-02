@@ -9053,6 +9053,8 @@ class SEMCoordinator(DataUpdateCoordinator, EVControlMixin):
             # completed this cycle has already released its claim by the time
             # the controller allocates.
             self._tick_appliance_scheduler()
+            from .inverter_load_cap import inverter_total_load_w
+            cap_enabled = self.config.get("inverter_cap_loads_enabled", False) is True
             allocation = await self._surplus_controller.update(
                 true_surplus_w,
                 price_level=tariff_data.tariff_price_level,
@@ -9061,6 +9063,11 @@ class SEMCoordinator(DataUpdateCoordinator, EVControlMixin):
                 reclaim_w=reclaim_w,
                 battery_priority=battery_priority,
                 battery_soc=btc.soc,
+                inverter_cap_w=(self.config.get("inverter_ac_limit_w") or 0) if cap_enabled else None,
+                inverter_auto_start_soc=self.config.get("battery_auto_start_soc", 90),
+                inverter_total_w=inverter_total_load_w(
+                    power, getattr(self, "_peak_committed_w_per_cycle", 0) if getattr(self, "_ev_devices", None) else 0
+                ) if cap_enabled else None,
                 # (#885) the EFFECTIVE floor, not the raw buffer: each
                 # load stops where the house's overnight need begins.
                 battery_buffer_soc=btc.effective_floor_soc,

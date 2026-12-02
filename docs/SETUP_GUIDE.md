@@ -259,6 +259,8 @@ It needs price data and a battery that SEM can charge from the grid. Without a s
 
 If the cheap hours tonight are too few to fill the battery, SEM charges only in them. It leaves out the rest, because it costs more than it saves. The plan says so.
 
+**Export-limited homes.** Under **System → What SEM may do**, set **Inverter AC output limit** and enable **Use inverter capacity when the battery is full**. This lets surplus-managed loads start at 100% SoC even with zero measured solar surplus. At or below Auto-start SoC (for example 95%), they return to measured surplus until the next full charge. A restart between thresholds waits for 100%. The power allowance reserves other household demand, EV commitments, export and the regulation margin. Load timers and equipment protections still apply. The grid may cover a shortfall.
+
 ### Battery charged by its operating mode or backup reserve
 
 Some batteries have no single **charge from the grid** switch. For these, SEM sets up to three entities and puts the old values back when the charge stops:

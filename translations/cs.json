@@ -414,14 +414,16 @@
           "battery_replan_interval_min": "Interval přeplánování (min)",
           "battery_prefer_consecutive_window": "Preferovat souvislé nabíjecí okno",
           "battery_charge_power_limit_entity": "Entita limitu nabíjecího výkonu baterie (pro rozložení nabíjení)",
-          "inverter_ac_limit_w": "Limit výstupu AC střídače"
+          "inverter_ac_limit_w": "Limit výstupu AC střídače",
+          "inverter_cap_loads_enabled": "Využít výkon střídače při plně nabité baterii"
         },
         "data_description": {
           "battery_charge_platform": "Který střídač SEM ovládá pro plánované nabíjení ze sítě. Vyberte Deye pro zobrazení kroku zapojení Deye.",
           "battery_replan_interval_min": "Jak často se plán nabíjení přepočítává podle nejnovější předpovědi a cen.",
           "battery_prefer_consecutive_window": "Zapnuto: levné hodiny v jednom bloku (méně cyklů start/stop); vypnuto: jednotlivé nejlevnější hodiny, i když jsou rozptýlené.",
           "battery_charge_power_limit_entity": "Číslo max. nabíjecího výkonu střídače, do kterého rozložení nabíjení zapisuje (např. Huaweiho „Maximum charging power“). Ponechte prázdné, aby rozložení zůstalo jen orientační.",
-          "inverter_ac_limit_w": "Maximální výstupní výkon vašeho střídače ve wattech. Rozložení nabíjení zde otevře svůj limit všude, kde by solární výroba tuto hodnotu překročila, aby se zachytilo oříznuté slunce. 0 = nenastaveno."
+          "inverter_ac_limit_w": "Maximální výstupní výkon vašeho střídače ve wattech. Rozložení nabíjení zde otevře svůj limit všude, kde by solární výroba tuto hodnotu překročila, aby se zachytilo oříznuté slunce. 0 = nenastaveno.",
+          "inverter_cap_loads_enabled": "Při nabití baterie na 100 % mohou spotřebiče řízené podle přebytků využít nastavený limit střídavého výkonu střídače. Při poklesu na úroveň nabití pro automatický start nebo níže opět využívají naměřené solární přebytky až do dalšího plného nabití."
         }
       },
       "ev_charger_edit": {

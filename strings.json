@@ -613,7 +613,8 @@
           "battery_replan_interval_min": "Replan interval (min)",
           "battery_prefer_consecutive_window": "Prefer a consecutive charge window",
           "battery_charge_power_limit_entity": "Battery charge-power limit entity (for pacing)",
-          "inverter_ac_limit_w": "Inverter AC output limit"
+          "inverter_ac_limit_w": "Inverter AC output limit",
+          "inverter_cap_loads_enabled": "Use inverter capacity when the battery is full"
         },
         "description": "Configure forecast-aware grid-to-battery charging during cheap hours",
         "title": "Battery Charge Scheduler",
@@ -622,7 +623,8 @@
           "battery_replan_interval_min": "How often the charge schedule is recomputed against the latest forecast and prices.",
           "battery_prefer_consecutive_window": "On keeps the cheap hours in one block (fewer start/stop cycles); off picks the individual cheapest hours even if scattered.",
           "battery_charge_power_limit_entity": "The inverter's max-charge-power number that charge pacing writes to (e.g. Huawei's 'Maximum charging power'). Leave empty to keep pacing advisory-only.",
-          "inverter_ac_limit_w": "Your inverter's maximum AC output in watts. Charge pacing opens its cap wherever solar would exceed this, so clipped sun is captured. 0 = not set."
+          "inverter_ac_limit_w": "Your inverter's maximum AC output in watts. Charge pacing opens its cap wherever solar would exceed this, so clipped sun is captured. 0 = not set.",
+          "inverter_cap_loads_enabled": "At 100% battery charge, surplus-managed loads may use the configured inverter AC limit. At or below Auto-start SoC they return to measured solar surplus until the battery reaches 100% again."
         }
       },
       "pv_naming": {

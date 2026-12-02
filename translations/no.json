@@ -414,14 +414,16 @@
           "battery_replan_interval_min": "Replanleggingsintervall (min)",
           "battery_prefer_consecutive_window": "Foretrekk et sammenhengende ladevindu",
           "battery_charge_power_limit_entity": "Entitet for batteriets ladeeffektgrense (for tilpasning)",
-          "inverter_ac_limit_w": "Inverterens AC-utgangsgrense"
+          "inverter_ac_limit_w": "Inverterens AC-utgangsgrense",
+          "inverter_cap_loads_enabled": "Bruk vekselretterens kapasitet når batteriet er fullt"
         },
         "data_description": {
           "battery_charge_platform": "Hvilken inverter SEM styrer for planlagt nettlading. Velg Deye for å vise Deye-koblingstrinnet.",
           "battery_replan_interval_min": "Hvor ofte ladeplanen beregnes på nytt ut fra nyeste prognose og priser.",
           "battery_prefer_consecutive_window": "På: de billige timene i én blokk (færre start/stopp-sykluser); av: de enkeltvis billigste timene, selv spredt.",
           "battery_charge_power_limit_entity": "Inverterens maks.-ladeeffekt-tall som ladetilpasningen skriver til (f.eks. Huaweis 'Maximum charging power'). La stå tom for å holde tilpasningen kun veiledende.",
-          "inverter_ac_limit_w": "Inverterens maksimale AC-utgangseffekt i watt. Ladetilpasning åpner taket sitt der solen ville overstige dette, slik at beskåret sol fanges opp. 0 = ikke satt."
+          "inverter_ac_limit_w": "Inverterens maksimale AC-utgangseffekt i watt. Ladetilpasning åpner taket sitt der solen ville overstige dette, slik at beskåret sol fanges opp. 0 = ikke satt.",
+          "inverter_cap_loads_enabled": "Ved 100 % batterilading kan overskuddsstyrte laster bruke den innstilte AC-effektgrensen for vekselretteren. Når ladenivået faller til eller under grensen for automatisk start, bruker de igjen målt soloverskudd frem til batteriet når 100 %."
         }
       },
       "ev_charger_edit": {

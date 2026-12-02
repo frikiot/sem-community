@@ -2592,7 +2592,9 @@
     "next_view_list": "Seznam",
     "next_view_flow": "Tok",
     "battery_keep_full": "Držet baterii plnou do konce levných hodin",
-    "why_reason_battery_keep_full": "Proud ze sítě je levný a přijde málo slunce, proto baterie zůstane plná do konce levných hodin."
+    "why_reason_battery_keep_full": "Proud ze sítě je levný a přijde málo slunce, proto baterie zůstane plná do konce levných hodin.",
+    "why_reason_capacity_short": "Není dost volné kapacity střídače, proto se zařízení vypne.",
+    "config_inverter_cap_loads": "Využít výkon střídače při plně nabité baterii"
   },
   "da": {
     "/year": "/år",
@@ -5187,7 +5189,9 @@
     "next_view_list": "Liste",
     "next_view_flow": "Flow",
     "battery_keep_full": "Hold batteriet fuldt til de billige timer slutter",
-    "why_reason_battery_keep_full": "Strøm fra nettet er billig, og der kommer lidt sol, så batteriet forbliver fuldt til de billige timer slutter."
+    "why_reason_battery_keep_full": "Strøm fra nettet er billig, og der kommer lidt sol, så batteriet forbliver fuldt til de billige timer slutter.",
+    "why_reason_capacity_short": "Der er ikke nok ledig inverterkapacitet, så den slukker.",
+    "config_inverter_cap_loads": "Brug inverterens kapacitet, når batteriet er fuldt"
   },
   "de": {
     "/year": "/Jahr",
@@ -7782,7 +7786,9 @@
     "next_view_list": "Liste",
     "next_view_flow": "Fluss",
     "battery_keep_full": "Batterie bis zum Ende der günstigen Stunden voll halten",
-    "why_reason_battery_keep_full": "Netzstrom ist günstig und es kommt wenig Sonne, darum bleibt die Batterie bis zum Ende der günstigen Stunden voll."
+    "why_reason_battery_keep_full": "Netzstrom ist günstig und es kommt wenig Sonne, darum bleibt die Batterie bis zum Ende der günstigen Stunden voll.",
+    "why_reason_capacity_short": "Es ist nicht genug freie Wechselrichterleistung vorhanden, deshalb schaltet das Gerät ab.",
+    "config_inverter_cap_loads": "Wechselrichterleistung bei vollem Akku nutzen"
   },
   "en": {
     "/year": "/year",
@@ -10377,7 +10383,9 @@
     "next_view_list": "List",
     "next_view_flow": "Flow",
     "battery_keep_full": "Keep the battery full until cheap hours end",
-    "why_reason_battery_keep_full": "Grid power is cheap and little sun is coming, so the battery stays full until the cheap hours end."
+    "why_reason_battery_keep_full": "Grid power is cheap and little sun is coming, so the battery stays full until the cheap hours end.",
+    "why_reason_capacity_short": "There is not enough unreserved inverter capacity, so it turns off.",
+    "config_inverter_cap_loads": "Use inverter capacity when the battery is full"
   },
   "es": {
     "/year": "/año",
@@ -12972,7 +12980,9 @@
     "next_view_list": "Lista",
     "next_view_flow": "Flujo",
     "battery_keep_full": "Mantener la batería llena hasta el final de las horas baratas",
-    "why_reason_battery_keep_full": "La red es barata ahora y llega poco sol, así que la batería sigue llena hasta el final de las horas baratas."
+    "why_reason_battery_keep_full": "La red es barata ahora y llega poco sol, así que la batería sigue llena hasta el final de las horas baratas.",
+    "why_reason_capacity_short": "No hay suficiente capacidad libre del inversor, por lo que se apaga.",
+    "config_inverter_cap_loads": "Usar la capacidad del inversor con la batería llena"
   },
   "fi": {
     "/year": "/vuosi",
@@ -15567,7 +15577,9 @@
     "next_view_list": "Lista",
     "next_view_flow": "Virtaus",
     "battery_keep_full": "Pidä akku täynnä halpojen tuntien loppuun",
-    "why_reason_battery_keep_full": "Verkkosähkö on halpaa ja aurinkoa tulee vähän, joten akku pysyy täynnä halpojen tuntien loppuun."
+    "why_reason_battery_keep_full": "Verkkosähkö on halpaa ja aurinkoa tulee vähän, joten akku pysyy täynnä halpojen tuntien loppuun.",
+    "why_reason_capacity_short": "Invertterissä ei ole tarpeeksi vapaata kapasiteettia, joten laite sammuu.",
+    "config_inverter_cap_loads": "Käytä invertterin kapasiteettia akun ollessa täynnä"
   },
   "fr": {
     "/year": "/an",
@@ -18162,7 +18174,9 @@
     "next_view_list": "Liste",
     "next_view_flow": "Flux",
     "battery_keep_full": "Garder la batterie pleine jusqu'à la fin des heures creuses",
-    "why_reason_battery_keep_full": "Le courant du réseau est bon marché et peu de soleil arrive, donc la batterie reste pleine jusqu'à la fin des heures creuses."
+    "why_reason_battery_keep_full": "Le courant du réseau est bon marché et peu de soleil arrive, donc la batterie reste pleine jusqu'à la fin des heures creuses.",
+    "why_reason_capacity_short": "La capacité disponible de l’onduleur est insuffisante, donc l’appareil s’éteint.",
+    "config_inverter_cap_loads": "Utiliser la puissance de l’onduleur lorsque la batterie est pleine"
   },
   "hu": {
     "/year": "/év",
@@ -20757,7 +20771,9 @@
     "next_view_list": "Lista",
     "next_view_flow": "Áramlás",
     "battery_keep_full": "Az akkumulátor tele tartása az olcsó órák végéig",
-    "why_reason_battery_keep_full": "A hálózati áram olcsó, és kevés nap jön, ezért az akkumulátor az olcsó órák végéig tele marad."
+    "why_reason_battery_keep_full": "A hálózati áram olcsó, és kevés nap jön, ezért az akkumulátor az olcsó órák végéig tele marad.",
+    "why_reason_capacity_short": "Nincs elég szabad inverterkapacitás, ezért az eszköz kikapcsol.",
+    "config_inverter_cap_loads": "Az inverter kapacitásának használata teljesen feltöltött akkumulátornál"
   },
   "it": {
     "/year": "/anno",
@@ -23352,7 +23368,9 @@
     "next_view_list": "Elenco",
     "next_view_flow": "Flusso",
     "battery_keep_full": "Tenere la batteria piena fino alla fine delle ore economiche",
-    "why_reason_battery_keep_full": "La corrente di rete costa poco e arriva poco sole, quindi la batteria resta piena fino alla fine delle ore economiche."
+    "why_reason_battery_keep_full": "La corrente di rete costa poco e arriva poco sole, quindi la batteria resta piena fino alla fine delle ore economiche.",
+    "why_reason_capacity_short": "La capacità libera dell’inverter non è sufficiente, quindi il dispositivo si spegne.",
+    "config_inverter_cap_loads": "Usa la capacità dell’inverter quando la batteria è carica"
   },
   "nl": {
     "/year": "/jaar",
@@ -25947,7 +25965,9 @@
     "next_view_list": "Lijst",
     "next_view_flow": "Stroom",
     "battery_keep_full": "Batterij vol houden tot de goedkope uren voorbij zijn",
-    "why_reason_battery_keep_full": "Netstroom is goedkoop en er komt weinig zon, dus de batterij blijft vol tot de goedkope uren voorbij zijn."
+    "why_reason_battery_keep_full": "Netstroom is goedkoop en er komt weinig zon, dus de batterij blijft vol tot de goedkope uren voorbij zijn.",
+    "why_reason_capacity_short": "Er is onvoldoende vrije omvormercapaciteit, dus het apparaat gaat uit.",
+    "config_inverter_cap_loads": "Omvormercapaciteit gebruiken bij een volle accu"
   },
   "no": {
     "/year": "/år",
@@ -28542,7 +28562,9 @@
     "next_view_list": "Liste",
     "next_view_flow": "Flyt",
     "battery_keep_full": "Hold batteriet fullt til de billige timene er over",
-    "why_reason_battery_keep_full": "Strøm fra nettet er billig og det kommer lite sol, så batteriet holdes fullt til de billige timene er over."
+    "why_reason_battery_keep_full": "Strøm fra nettet er billig og det kommer lite sol, så batteriet holdes fullt til de billige timene er over.",
+    "why_reason_capacity_short": "Det er ikke nok ledig inverterkapasitet, så enheten slås av.",
+    "config_inverter_cap_loads": "Bruk vekselretterens kapasitet når batteriet er fullt"
   },
   "pl": {
     "/year": "/rok",
@@ -31137,7 +31159,9 @@
     "next_view_list": "Lista",
     "next_view_flow": "Przepływ",
     "battery_keep_full": "Trzymaj baterię pełną do końca tanich godzin",
-    "why_reason_battery_keep_full": "Prąd z sieci jest tani, a słońca będzie mało, więc bateria zostaje pełna do końca tanich godzin."
+    "why_reason_battery_keep_full": "Prąd z sieci jest tani, a słońca będzie mało, więc bateria zostaje pełna do końca tanich godzin.",
+    "why_reason_capacity_short": "Brakuje wolnej mocy falownika, więc urządzenie się wyłącza.",
+    "config_inverter_cap_loads": "Używaj mocy falownika przy pełnym akumulatorze"
   },
   "pt": {
     "/year": "/ano",
@@ -33732,7 +33756,9 @@
     "next_view_list": "Lista",
     "next_view_flow": "Fluxo",
     "battery_keep_full": "Manter a bateria cheia até ao fim das horas baratas",
-    "why_reason_battery_keep_full": "A rede está barata e vem pouco sol, por isso a bateria fica cheia até ao fim das horas baratas."
+    "why_reason_battery_keep_full": "A rede está barata e vem pouco sol, por isso a bateria fica cheia até ao fim das horas baratas.",
+    "why_reason_capacity_short": "Não há capacidade livre suficiente no inversor, por isso o dispositivo desliga-se.",
+    "config_inverter_cap_loads": "Usar a capacidade do inversor com a bateria cheia"
   },
   "ro": {
     "/year": "/an",
@@ -36327,7 +36353,9 @@
     "next_view_list": "Listă",
     "next_view_flow": "Flux",
     "battery_keep_full": "Păstrează bateria plină până la finalul orelor ieftine",
-    "why_reason_battery_keep_full": "Curentul din rețea este ieftin și vine puțin soare, deci bateria rămâne plină până la finalul orelor ieftine."
+    "why_reason_battery_keep_full": "Curentul din rețea este ieftin și vine puțin soare, deci bateria rămâne plină până la finalul orelor ieftine.",
+    "why_reason_capacity_short": "Nu există suficientă capacitate liberă a invertorului, așa că dispozitivul se oprește.",
+    "config_inverter_cap_loads": "Folosește capacitatea invertorului când bateria este plină"
   },
   "sv": {
     "/year": "/år",
@@ -38922,7 +38950,9 @@
     "next_view_list": "Lista",
     "next_view_flow": "Flöde",
     "battery_keep_full": "Håll batteriet fullt tills de billiga timmarna är slut",
-    "why_reason_battery_keep_full": "Nätström är billig och lite sol kommer, så batteriet hålls fullt tills de billiga timmarna är slut."
+    "why_reason_battery_keep_full": "Nätström är billig och lite sol kommer, så batteriet hålls fullt tills de billiga timmarna är slut.",
+    "why_reason_capacity_short": "Det finns inte tillräckligt med ledig växelriktarkapacitet, så enheten stängs av.",
+    "config_inverter_cap_loads": "Använd växelriktarens kapacitet när batteriet är fullt"
   },
   "zh": {
     "/year": "/年",
@@ -41517,6 +41547,8 @@
     "next_view_list": "列表",
     "next_view_flow": "流向",
     "battery_keep_full": "在低价时段结束前保持电池满电",
-    "why_reason_battery_keep_full": "电网电价低且阳光不足，所以电池在低价时段结束前保持满电。"
+    "why_reason_battery_keep_full": "电网电价低且阳光不足，所以电池在低价时段结束前保持满电。",
+    "why_reason_capacity_short": "逆变器未预留的可用容量不足，因此设备关闭。",
+    "config_inverter_cap_loads": "电池充满时使用逆变器容量"
   }
 }

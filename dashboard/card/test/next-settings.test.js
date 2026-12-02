@@ -313,6 +313,7 @@ test('the load management arm switch and the peak ceiling are reachable on the S
     const may = groups(fullStates(), t, CTX).find((x) => x.key === 'may');
     const keys = slotsOf([may]).map((s) => s.option || s.id);
     assert.ok(keys.includes('load_management_enabled'), keys.join(','));
+    assert.ok(keys.includes('inverter_cap_loads_enabled'), keys.join(','));
     assert.ok(keys.includes('target_peak_limit') || keys.includes('peak_limit_unlimited'), keys.join(','));
 });
 

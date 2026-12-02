@@ -414,14 +414,16 @@
           "battery_replan_interval_min": "Intervalo de replaneamento (min)",
           "battery_prefer_consecutive_window": "Preferir uma janela de carga consecutiva",
           "battery_charge_power_limit_entity": "Entidade de limite de potência de carga da bateria (para o ritmo de carga)",
-          "inverter_ac_limit_w": "Limite de saída CA do inversor"
+          "inverter_ac_limit_w": "Limite de saída CA do inversor",
+          "inverter_cap_loads_enabled": "Usar a capacidade do inversor com a bateria cheia"
         },
         "data_description": {
           "battery_charge_platform": "Qual inversor o SEM comanda para o carregamento de rede agendado. Escolha Deye para mostrar o passo de ligação Deye.",
           "battery_replan_interval_min": "Com que frequência o plano de carga é recalculado face à previsão e preços mais recentes.",
           "battery_prefer_consecutive_window": "Ligado: horas baratas num único bloco (menos ciclos de arranque/paragem); desligado: as horas individualmente mais baratas mesmo dispersas.",
           "battery_charge_power_limit_entity": "O número de potência máxima de carga do inversor em que o ritmo de carga escreve (p. ex. 'Maximum charging power' da Huawei). Deixe vazio para que o ritmo de carga seja apenas informativo.",
-          "inverter_ac_limit_w": "A saída CA máxima do seu inversor em watts. O ritmo de carga abre o seu limite sempre que o solar o ultrapassaria, para capturar o sol cortado. 0 = não definido."
+          "inverter_ac_limit_w": "A saída CA máxima do seu inversor em watts. O ritmo de carga abre o seu limite sempre que o solar o ultrapassaria, para capturar o sol cortado. 0 = não definido.",
+          "inverter_cap_loads_enabled": "Quando a carga atinge 100%, os equipamentos controlados pelo excedente podem usar o limite de potência CA configurado para o inversor. Quando a carga desce até ao nível de arranque automático ou abaixo dele, voltam a usar o excedente solar medido até a bateria atingir novamente 100%."
         }
       },
       "ev_charger_edit": {
